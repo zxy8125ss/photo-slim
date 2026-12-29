@@ -116,10 +116,9 @@ canvas#collageCanvas{width:100%;border-radius:18px;border:1px solid var(--line);
 </div>
 
 <div class="importbar">
-<button class="btn primary" id="pickBtn">从相册选照片/视频</button>
+<label class="btn primary" style="position:relative;overflow:hidden">从相册选照片/视频<input type="file" id="fileInput" accept="image/*,video/*,.heic,.heif,.mov,.mp4,.m4v" multiple style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer"></label>
 <button class="btn ghost" id="demoBtn">先看演示数据</button>
 </div>
-<input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
 <div class="progress" id="progress"><i id="progressBar"></i></div>
 <div id="status" role="status"></div>
 
@@ -646,8 +645,9 @@ async function addFiles(files){
   $("status").textContent="分析完成：共 "+items.length+" 个、"+fmt(totalSize())+"。精选入口已按容量排好，先清最占地方的。";
   setTimeout(()=>$("progress").style.display="none",600);
 }
-$("pickBtn").onclick=()=>$("fileInput").click();
-$("fileInput").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+$("fileInput").addEventListener("change",e=>{const fs=e.target.files;
+  if(!fs||!fs.length){$("status").textContent="没选到文件。如果是在 Muse 内置浏览器里打不开相册，把链接粘到 Safari 打开再导入。";return}
+  addFiles(fs);e.target.value=""});
 $("exportTop").onclick=exportList;
 document.querySelectorAll("#bottomnav button").forEach(b=>b.onclick=()=>{nav=b.dataset.nav;if(nav!=="review")sub=null;render();scrollTo(0,0)});
 document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{seg=b.dataset.seg;nav="review";sub=null;render();scrollTo(0,0)});
