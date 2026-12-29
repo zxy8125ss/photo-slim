@@ -1,0 +1,15 @@
+{
+  "name": "相册瘦身",
+  "short_name": "相册瘦身",
+  "description": "本地分析重复、相似、截图与大文件，滑动清理手机相册",
+  "lang": "zh-CN",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0e2a2e",
+  "theme_color": "#0e2a2e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
