@@ -452,9 +452,37 @@ async function renderCollage(v,back){
   x.fillStyle="#7a7f8a";x.font="32px sans-serif";x.fillText("相册工坊 · 快速拼图",48,1300);
   const blob=await new Promise(r=>c.toBlob(r,"image/png"));
   $("collageDl").onclick=()=>downloadBlob(blob,"相册工坊拼图.png");
-  $("collageShare").onclick=async()=>{const f=new File([blob],"相册工坊拼图.png",{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"快速拼图"});return}catch(e){if(e.name==="AbortError")return}}
-    downloadBlob(blob,"相册工坊拼图.png")};
+  $("collageShare").onclick=()=>showShareSheet(blob,"相册工坊拼图.png");
+}
+
+async function showShareSheet(blob,name){
+  const f=new File([blob],name,{type:blob.type||"image/png"});
+  const url=URL.createObjectURL(blob);
+  $("sheet").innerHTML=`<h3>分享这张图</h3>
+  <p>如果系统分享没反应，长按下面这张图保存到相册，再发给别人。</p>
+  <img src="${url}" alt="分享图预览" style="width:100%;border-radius:18px;border:1px solid var(--line)">
+  <div class="importbar" style="margin-top:14px">
+  <button class="btn primary" id="sysShare">系统分享</button>
+  <button class="btn ghost" id="dlShare">下载图片</button>
+  <button class="btn ghost" id="copyLink">复制应用链接</button>
+  <button class="btn ghost" id="sheetClose2">关闭</button></div>
+  <p id="shareMsg"></p>`;
+  $("modal").classList.add("open");
+  $("sheetClose2").onclick=()=>$("modal").classList.remove("open");
+  $("dlShare").onclick=()=>downloadBlob(blob,name);
+  $("copyLink").onclick=async()=>{
+    const link="https://zxy8125ss.github.io/photo-slim/";
+    try{await navigator.clipboard.writeText(link);$("shareMsg").textContent="应用链接已复制，去粘贴发送吧。"}
+    catch(e){const t=document.createElement("textarea");t.value=link;document.body.appendChild(t);t.select();
+      document.execCommand("copy");t.remove();$("shareMsg").textContent="应用链接已复制，去粘贴发送吧。"}
+  };
+  $("sysShare").onclick=async()=>{
+    try{
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}
+      if(navigator.share){await navigator.share({title:"相册工坊",text:"相册工坊 · 照片清理",url:"https://zxy8125ss.github.io/photo-slim/"});return}
+      $("shareMsg").textContent="这个浏览器不支持系统分享，长按上图保存，或点复制应用链接。";
+    }catch(e){if(e.name!=="AbortError")$("shareMsg").textContent="系统分享没打开，长按上图保存到相册再发。"}
+  };
 }
 function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
@@ -559,9 +587,7 @@ async function shareStats(){
     x.fillStyle="#20242b";x.font="bold 46px sans-serif";x.fillText(val,960-x.measureText(val).width,y)});
   x.fillStyle="#7a7f8a";x.font="36px sans-serif";x.fillText("给回忆留空间。本地分析，照片不上传。",80,1270);
   const blob=await new Promise(r=>c.toBlob(r,"image/png"));
-  const f=new File([blob],"相册工坊成果.png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"清理成果"});return}catch(e){if(e.name==="AbortError")return}}
-  downloadBlob(blob,"相册工坊成果.png");
+  showShareSheet(blob,"相册工坊成果.png");
 }
 function renderStats(v){
   const vids=items.filter(i=>i.tags.has("video"));
