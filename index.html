@@ -3,185 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0e2a2e">
-<title>相册瘦身 · 照片清理</title>
+<meta name="theme-color" content="#f6f1ea">
+<title>相册工坊 · 照片清理</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="相册瘦身">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="相册工坊">
 <style>
-:root{--ink:#0e2a2e;--ink2:#33545a;--paper:#eef4f1;--card:#fff;--line:#d7e2dc;--keep:#12805c;--del:#e4572e;--amber:#f2b705;--muted:#6b7f7a;--radius:18px}
+:root{--ink:#20242b;--muted:#7a7f8a;--line:#e7e0d4;--card:#fff;--blue:#2f6bff;--red:#e4572e;--green:#12805c;--amber:#f2a007}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+background:linear-gradient(180deg,#fdf6ec 0%,#f3f7f2 42%,#eef3fb 100%);min-height:100vh}
 button{font:inherit;cursor:pointer}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:20;background:rgba(14,42,46,.96);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;backdrop-filter:blur(8px)}
-.hbar{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.logo{width:40px;height:40px;border-radius:12px;background:var(--amber);display:grid;place-items:center;font-size:22px;flex:none}
-.hbar h1{font-size:19px;margin:0;letter-spacing:.02em}
-.hbar p{margin:2px 0 0;font-size:12px;color:#b9d2cc}
-.hbar .local{margin-left:auto;font-size:11px;border:1px solid #3d6a6e;color:#cfe6df;border-radius:999px;padding:5px 9px;white-space:nowrap}
-.hero{padding:22px 0 6px}
-.hero h2{font-size:30px;line-height:1.18;margin:0 0 8px}
-.hero p{color:var(--ink2);line-height:1.65;margin:0;font-size:15px}
-.big{background:var(--ink);color:#fff;border-radius:24px;padding:20px;margin:18px 0 14px;position:relative;overflow:hidden}
-.big:after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:rgba(242,183,5,.22)}
-.big .lab{font-size:13px;color:#b9d2cc}
-.big .num{font-size:46px;font-weight:800;line-height:1.1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
-.big .sub{font-size:13px;color:#cfe6df;position:relative;z-index:1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px}
-.stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{border:0;border-radius:999px;padding:14px 20px;font-weight:700;font-size:15px;background:var(--ink);color:#fff}
-.btn.primary{background:var(--keep)}
-.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn.warn{background:var(--del)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:active{transform:scale(.98)}
-.note{background:#fff8dd;border:1px solid #efdf9e;border-radius:var(--radius);padding:13px 15px;font-size:13px;line-height:1.65;color:#5c4d08;margin:14px 0}
-.progress{height:8px;background:#dce7e1;border-radius:99px;overflow:hidden;margin:12px 0 4px;display:none}
-.progress i{display:block;height:100%;width:0;background:var(--keep);transition:width .25s}
-#status{font-size:13px;color:var(--muted);min-height:20px;margin:6px 0}
-section{margin-top:26px}
-.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-.sec-head h3{margin:0;font-size:20px}
-.sec-head span{color:var(--muted);font-size:13px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px}
+.logo{font-family:"Snell Roundhand","Segoe Script",cursive;font-size:38px;line-height:1;font-weight:700;
+background:linear-gradient(90deg,#e4572e,#f2a007,#12805c,#2f6bff,#8b3dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .sub{font-size:12px;color:var(--muted)}
+.iconbtn{margin-left:auto;width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:19px}
+.seg{display:flex;gap:6px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:999px;padding:5px;margin:16px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 12px;font-size:14px;white-space:nowrap;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 2px 10px rgba(32,36,43,.10)}
+.seg button.on.orange{color:#e86a17}
+.importbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn{border:0;border-radius:999px;padding:13px 19px;font-weight:700;font-size:15px;background:var(--ink);color:#fff}
+.btn.primary{background:var(--green)}.btn.warn{background:var(--red)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}.btn:active{transform:scale(.98)}
+#status{font-size:13px;color:var(--muted);min-height:20px;margin:4px 0 10px}
+.progress{height:8px;background:#e3e8df;border-radius:99px;overflow:hidden;display:none;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:0;text-align:left;color:#fff;border-radius:24px;padding:18px;min-height:118px;position:relative;overflow:hidden;width:100%}
+.card h3{margin:0 0 6px;font-size:20px}.card p{margin:0;font-size:13px;opacity:.92;line-height:1.55}
+.card .cap{position:absolute;right:16px;bottom:14px;font-weight:800;font-size:15px}
+.card .star{position:absolute;right:14px;top:12px;font-size:16px;opacity:.95}
+.c-collage{background:linear-gradient(135deg,#19b6c9,#2f6bff)}
+.c-random{background:linear-gradient(135deg,#e4572e,#8b3dff)}
+.c-revisit{background:linear-gradient(135deg,#b96a1e,#7a4a16);margin-top:12px;min-height:132px}
+.c-revisit .row{display:flex;gap:10px;margin-top:14px}
+.c-revisit .row button{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
+.sec{margin-top:24px}.sec h2{font-size:19px;margin:0 0 4px}.sec .hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+.entry{display:block;width:100%;margin-bottom:12px;min-height:104px}
+.e-trip{background:linear-gradient(120deg,#0e9aa7,#2f6bff)}
+.e-day{background:linear-gradient(120deg,#d6336c,#e4572e)}
+.e-video{background:linear-gradient(120deg,#6d3df5,#2f2a8f)}
+.e-shot{background:linear-gradient(120deg,#f2a007,#e86a17)}
+.e-dup{background:linear-gradient(120deg,#12805c,#19b6c9)}
+.e-share{background:linear-gradient(120deg,#8b3dff,#d6336c)}
+.empty{background:rgba(255,255,255,.8);border:1px dashed #c9c2b2;border-radius:20px;padding:26px 18px;text-align:center;color:var(--muted);line-height:1.7}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
-.cell{background:#fff;border:2px solid transparent;border-radius:16px;overflow:hidden;position:relative;text-align:left;padding:0}
-.cell img,.cell video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#dfe9e4}
-.cell .meta{padding:8px 9px 10px;font-size:11px;color:var(--muted);line-height:1.5;word-break:break-all}
+.cell{background:#fff;border:2px solid transparent;border-radius:16px;overflow:hidden;position:relative;padding:0;text-align:left}
+.cell img,.cell video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#e6e2d8}
+.cell .meta{display:block;padding:8px 9px 10px;font-size:11px;color:var(--muted);line-height:1.5;word-break:break-all}
 .cell .meta b{color:var(--ink);font-size:12px}
-.cell.marked{border-color:var(--del)}
-.cell.kept{border-color:var(--keep)}
-.badge{position:absolute;top:7px;left:7px;background:rgba(14,42,46,.88);color:#fff;font-size:11px;border-radius:999px;padding:3px 8px;max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mark{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;background:rgba(14,42,46,.45)}
-.cell.marked .mark{background:var(--del)}
-.cell.kept .mark{background:var(--keep)}
-.empty{background:#fff;border:1px dashed #b9ccc3;border-radius:var(--radius);padding:30px 18px;text-align:center;color:var(--muted);line-height:1.7}
-.swipe-card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;touch-action:pan-y;user-select:none}
-.swipe-card img,.swipe-card video{width:100%;height:min(52vh,460px);object-fit:contain;background:#10201f;display:block;pointer-events:none}
-.swipe-info{padding:14px 16px}
-.swipe-info b{font-size:15px;word-break:break-all}
-.swipe-info p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
-.swipe-btns{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:12px}
-.swipe-btns .btn{padding:16px 10px}
-.result{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px}
-.result ul{margin:10px 0;padding-left:20px;line-height:1.9;color:var(--ink2);font-size:14px}
-footer{color:var(--muted);font-size:12px;line-height:1.8;text-align:center;padding:30px 10px 0}
-.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
-.bottombar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bottombar b{font-size:17px;font-variant-numeric:tabular-nums}
-.bottombar span{display:block;font-size:11px;color:var(--muted)}
-.bottombar .btn{margin-left:auto;padding:12px 18px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.cell.marked{border-color:var(--red)}.cell.kept{border-color:var(--green)}
+.badge{position:absolute;top:7px;left:7px;background:rgba(32,36,43,.88);color:#fff;font-size:11px;border-radius:999px;padding:3px 8px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:rgba(32,36,43,.45)}
+.cell.marked .mark{background:var(--red)}.cell.kept .mark{background:var(--green)}
+.fav{position:absolute;right:7px;bottom:52px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:15px}
+.group{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.group h3{margin:0 0 4px;font-size:16px}.group p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.6}
+.back{border:0;background:transparent;font-size:15px;font-weight:700;padding:6px 0;color:var(--blue)}
+.deck{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;touch-action:pan-y;user-select:none}
+.deck img,.deck video{width:100%;height:min(54vh,470px);object-fit:contain;background:#171a1f;display:block;pointer-events:none}
+.deck .info{padding:14px 16px}.deck .info b{word-break:break-all}.deck .info p{color:var(--muted);font-size:13px;margin:5px 0 0;line-height:1.6}
+.deckbtns{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:12px}.deckbtns .btn{padding:16px 8px}
+.listrow{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;width:100%;text-align:left}
+.listrow img,.listrow video{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#e6e2d8;flex:none}
+.listrow .grow{flex:1;min-width:0}.listrow b{display:block;word-break:break-all;font-size:14px}
+.listrow span{font-size:12px;color:var(--muted);line-height:1.6}
+.bigstat{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:12px}
+.bigstat .lab{font-size:13px;color:var(--muted)}.bigstat .num{font-size:44px;font-weight:800;line-height:1.15}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.note{background:#fff8dd;border:1px solid #efdf9e;border-radius:18px;padding:13px 15px;font-size:13px;line-height:1.65;color:#5c4d08;margin:14px 0}
+.modal{position:fixed;inset:0;background:rgba(20,22,28,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:26px 26px 0 0;padding:20px;width:100%;max-width:760px;max-height:86vh;overflow:auto}
+.sheet h3{margin:0 0 6px;word-break:break-all}.sheet p{color:var(--muted);font-size:13px;line-height:1.65}
+.tier{display:flex;width:100%;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;text-align:left}
+.tier b{font-size:16px}.tier span{margin-left:auto;color:var(--green);font-weight:700;text-align:right}
+select,input[type=range]{width:100%;margin:8px 0 14px}
+label{font-size:13px;color:var(--muted);font-weight:700}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;
+display:flex;gap:4px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(32,36,43,.16);backdrop-filter:blur(8px)}
+.bottomnav button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font-size:14px;color:var(--muted);position:relative}
+.bottomnav button.on{background:#eaf0ff;color:var(--blue);font-weight:800}
+.bottomnav .dot{position:absolute;top:2px;right:8px;background:var(--red);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+canvas#collageCanvas{width:100%;border-radius:18px;border:1px solid var(--line);background:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="hbar">
-<div class="logo" aria-hidden="true">🧹</div>
-<div><h1>相册瘦身</h1><p>重复 · 相似 · 截图 · 大文件，一次揪出来</p></div>
-<div class="local">本地处理 · 不上传</div>
-</div></header>
-
 <main class="wrap">
-<div class="hero">
-<h2>手机空间告急，<br>先别删回忆，删冗余。</h2>
-<p>从相册选一批照片和视频进来，它在你手机里当场分析：完全重复的、连拍相似的、截图、模糊的、占地方的大文件。左滑标记删除，右滑保留，最后生成一份清理清单和成果图。</p>
+<div class="top">
+<div><div class="logo">photo-slim</div><div class="sub">相册工坊 · 给回忆留空间 · 本地处理不上传</div></div>
+<button class="iconbtn" id="exportTop" title="导出删除清单" aria-label="导出删除清单">☰</button>
 </div>
 
-<div class="big">
-<div class="lab">已标记可释放</div>
-<div class="num" id="reclaim">0 MB</div>
-<div class="sub" id="reclaimSub">还没导入。选 50–200 张效果最好，分批清不累。</div>
+<div class="seg" id="seg">
+<button data-seg="star" class="on orange">★ 精选</button>
+<button data-seg="slim">瘦身</button>
+<button data-seg="revisit">回顾</button>
+<button data-seg="convert">转换</button>
+<button data-seg="type">类型</button>
 </div>
 
-<div class="stats">
-<div class="stat"><b id="stCount">0</b><span>已导入文件</span></div>
-<div class="stat"><b id="stSize">0 MB</b><span>这批总大小</span></div>
-<div class="stat"><b id="stMarked">0</b><span>已标记删除</span></div>
-</div>
-
-<div class="actions">
+<div class="importbar">
 <button class="btn primary" id="pickBtn">从相册选照片/视频</button>
 <button class="btn ghost" id="demoBtn">先看演示数据</button>
-<button class="btn ghost" id="suggestBtn" disabled>一键标记建议删除</button>
 </div>
 <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
 <div class="progress" id="progress"><i id="progressBar"></i></div>
 <div id="status" role="status"></div>
 
-<div class="note"><b>先说清边界：</b>网页 PWA 拿不到 iPhone 相册的删除权限，不能替你直接删原图。它负责把该删的找准、算清能省多少、列成清单；最后一步你在「照片」App 里照清单删，删完记得清空「最近删除」，空间才真正回来。所有分析都在本机完成，照片不会上传到任何服务器。</div>
-
-<section id="swipeSec" hidden>
-<div class="sec-head"><h3>滑动清理</h3><span id="swipePos"></span></div>
-<div class="swipe-card" id="swipeCard"></div>
-<div class="swipe-btns">
-<button class="btn warn" id="swipeDel">← 标记删除</button>
-<button class="btn ghost" id="swipeUndo">撤销</button>
-<button class="btn primary" id="swipeKeep">保留 →</button>
-</div>
-</section>
-
-<section>
-<div class="sec-head"><h3>这批文件</h3><span>点一下切换：未定 → 标记删除 → 保留</span></div>
-<div class="chips" id="chips"></div>
-<div class="grid" id="grid"></div>
-<div class="empty" id="empty">还没有文件。<br>点上面「从相册选照片/视频」，或先看演示数据摸清玩法。</div>
-</section>
-
-<section>
-<div class="sec-head"><h3>清理成果</h3><span>删之前先留个底</span></div>
-<div class="result">
-<div id="resultText">标记删除后，这里会汇总能释放多少空间、哪几类占大头。</div>
-<ul id="resultList"></ul>
-<div class="actions">
-<button class="btn" id="exportBtn" disabled>导出删除清单</button>
-<button class="btn ghost" id="shareBtn" disabled>生成成果图分享</button>
-<button class="btn ghost" id="resetBtn" disabled>清空这批重来</button>
-</div>
-</div>
-</section>
-
-<footer>相册瘦身 · 本地分析，不上传照片<br>添加到主屏幕后可离线打开。建议分批导入，删一批、清一次「最近删除」。</footer>
+<div id="view"></div>
 </main>
 
-<div class="bottombar"><div class="in">
-<div><b id="barNum">0 MB</b><span id="barSub">标记删除后显示可释放空间</span></div>
-<button class="btn primary" id="barBtn">开始导入</button>
-</div></div>
+<nav class="bottomnav" id="bottomnav">
+<button data-nav="review" class="on">▦ 审阅</button>
+<button data-nav="trash">🗑 待删除<span class="dot" id="trashDot" hidden>0</span></button>
+<button data-nav="stats">📊 统计</button>
+<button data-nav="settings">⚙ 设置</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const fmt=b=>{if(!b)return"0 MB";const u=["B","KB","MB","GB"];let i=0;while(b>=1024&&i<3){b/=1024;i++}return (i<2?Math.round(b):b.toFixed(b>=100?0:1))+" "+u[i]};
+const fmt=b=>{if(!b)return"0 MB";const u=["B","KB","MB","GB","TB"];let i=0;while(b>=1024&&i<4){b/=1024;i++}return (i<2?Math.round(b):b.toFixed(b>=100?0:b>=10?1:2))+" "+u[i]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let items=[],filter="all",swipeIdx=0,history=[];
-const CATS=[["all","全部"],["dup","完全重复"],["similar","相似/连拍"],["shot","截图"],["large","大文件"],["blur","疑似模糊"],["video","视频"],["marked","已标记"]];
-const saved=JSON.parse(localStorage.getItem("photo-slim-decisions")||"{}");
+const dstr=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let items=[],nav="review",seg="star",sub=null,deck=[],deckIdx=0,history=[];
+const saved=JSON.parse(localStorage.getItem("photo-slim-v2")||"{}");
 const fp=f=>f.name+"|"+f.size+"|"+f.lastModified;
-function persist(){const o={};items.forEach(it=>{if(it.decision)o[fp(it.file)]=it.decision});localStorage.setItem("photo-slim-decisions",JSON.stringify({...saved,...o}))}
+function persist(){const o={...saved};items.forEach(it=>{o[fp(it.file)]={d:it.decision||null,f:!!it.fav}});localStorage.setItem("photo-slim-v2",JSON.stringify(o))}
+const marked=()=>items.filter(i=>i.decision==="del");
+const totalSize=()=>items.reduce((s,i)=>s+i.file.size,0);
+const reclaim=()=>marked().reduce((s,i)=>s+i.file.size,0);
 
 async function sha256(buf){const h=await crypto.subtle.digest("SHA-256",buf);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function fileHash(f){
-  if(f.size<=60*1024*1024)return sha256(await f.arrayBuffer());
-  const head=await f.slice(0,2*1024*1024).arrayBuffer(),tail=await f.slice(f.size-2*1024*1024).arrayBuffer();
-  return "big:"+f.size+":"+await sha256(head)+":"+await sha256(tail);
-}
+async function fileHash(f){if(f.size<=60*1024*1024)return sha256(await f.arrayBuffer());
+  return "big:"+f.size+":"+await sha256(await f.slice(0,1048576).arrayBuffer())+":"+await sha256(await f.slice(f.size-1048576).arrayBuffer())}
 function loadImage(url){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url})}
 async function analyzeImage(it){
   const img=await loadImage(it.url);it.w=img.naturalWidth;it.h=img.naturalHeight;
   const c=document.createElement("canvas");c.width=9;c.height=8;const x=c.getContext("2d",{willReadFrequently:true});
   x.drawImage(img,0,0,9,8);const d=x.getImageData(0,0,9,8).data;let bits="";
-  for(let r=0;r<8;r++)for(let col=0;col<8;col++){const i=(r*9+col)*4,j=i+4;const g1=.299*d[i]+.587*d[i+1]+.114*d[i+2],g2=.299*d[j]+.587*d[j+1]+.114*d[j+2];bits+=g1>g2?"1":"0"}
+  for(let r=0;r<8;r++)for(let col=0;col<8;col++){const i=(r*9+col)*4,j=i+4;
+    bits+=(.299*d[i]+.587*d[i+1]+.114*d[i+2])>(.299*d[j]+.587*d[j+1]+.114*d[j+2])?"1":"0"}
   it.dhash=bits;
   const c2=document.createElement("canvas");c2.width=64;c2.height=64;const x2=c2.getContext("2d",{willReadFrequently:true});
   x2.drawImage(img,0,0,64,64);const d2=x2.getImageData(0,0,64,64).data;const g=new Float32Array(4096);
@@ -192,77 +167,438 @@ async function analyzeImage(it){
 }
 function analyzeVideo(it){return new Promise(res=>{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="metadata";v.src=it.url;
   v.onloadedmetadata=()=>{it.w=v.videoWidth;it.h=v.videoHeight;it.duration=v.duration;res()};v.onerror=()=>res();setTimeout(res,4000)})}
+/* 轻量 EXIF：只读 JPEG 的拍摄时间与 GPS，读不到就用文件时间，不猜 */
+async function readExif(it){
+  it.takenAt=it.file.lastModified;
+  if(it.file.type!=="image/jpeg")return;
+  try{
+    const buf=await it.file.slice(0,262144).arrayBuffer();const v=new DataView(buf);
+    if(v.getUint16(0)!==0xFFD8)return;
+    let off=2;
+    while(off+4<v.byteLength){
+      const marker=v.getUint16(off),len=v.getUint16(off+2);
+      if(marker===0xFFE1&&v.getUint32(off+4)===0x45786966){parseTiff(v,off+10,it);return}
+      if((marker&0xFF00)!==0xFF00)break;off+=2+len;
+    }
+  }catch(e){}
+}
+function parseTiff(v,base,it){
+  const le=v.getUint16(base)===0x4949;
+  const u16=o=>v.getUint16(base+o,le),u32=o=>v.getUint32(base+o,le);
+  const typeSize={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+  function entries(off){const n=u16(off),out={};
+    for(let i=0;i<n;i++){const e=off+2+i*12;out[u16(e)]={type:u16(e+2),count:u32(e+4),valOff:e+8}}return out}
+  function valPtr(en){return en.count*(typeSize[en.type]||1)<=4?en.valOff:u32(en.valOff)}
+  function ascii(en){const p=valPtr(en);let s="";for(let i=0;i<en.count-1;i++)s+=String.fromCharCode(v.getUint8(base+p+i));return s}
+  function rationals(en){const p=valPtr(en),out=[];
+    for(let i=0;i<en.count;i++){const num=u32(p+i*8),den=u32(p+i*8+4);out.push(den?num/den:0)}return out}
+  const ifd0=entries(u32(4));
+  let exif={},gps={};
+  if(ifd0[0x8769])exif=entries(u32(valPtr(ifd0[0x8769])));
+  if(ifd0[0x8825])gps=entries(u32(valPtr(ifd0[0x8825])));
+  const dt=exif[0x9003]?ascii(exif[0x9003]):(ifd0[0x0132]?ascii(ifd0[0x0132]):"");
+  const m=dt.match(/(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/);
+  if(m)it.takenAt=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime();
+  if(gps[2]&&gps[4]){const la=rationals(gps[2]),lo=rationals(gps[4]);
+    let lat=la[0]+la[1]/60+la[2]/3600,lon=lo[0]+lo[1]/60+lo[2]/3600;
+    if(gps[1]&&ascii(gps[1]).startsWith("S"))lat=-lat;
+    if(gps[3]&&ascii(gps[3]).startsWith("W"))lon=-lon;
+    if(lat||lon)it.gps=[lat,lon]}
+}
 const hamming=(a,b)=>{let n=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])n++;return n};
-
 function classify(){
   items.forEach(it=>{it.tags=new Set();it.suggest=false});
   const byHash={};items.forEach(it=>{(byHash[it.hash]=byHash[it.hash]||[]).push(it)});
-  Object.values(byHash).filter(g=>g.length>1).forEach(g=>{g.sort((a,b)=>a.file.lastModified-b.file.lastModified);
-    g.forEach((it,i)=>{it.tags.add("dup");it.dupNote="重复组 "+g.length+" 张";if(i>0)it.suggest=true})});
+  Object.values(byHash).filter(g=>g.length>1).forEach(g=>{g.sort((a,b)=>a.takenAt-b.takenAt);
+    g.forEach((it,i)=>{it.tags.add("dup");if(i>0)it.suggest=true})});
   const imgs=items.filter(i=>i.dhash);
-  for(let i=0;i<imgs.length;i++)for(let j=i+1;j<imgs.length;j++){
-    if(imgs[i].hash!==imgs[j].hash&&hamming(imgs[i].dhash,imgs[j].dhash)<=6){imgs[i].tags.add("similar");imgs[j].tags.add("similar")}}
+  for(let i=0;i<imgs.length;i++)for(let j=i+1;j<imgs.length;j++)
+    if(imgs[i].hash!==imgs[j].hash&&hamming(imgs[i].dhash,imgs[j].dhash)<=6){imgs[i].tags.add("similar");imgs[j].tags.add("similar")}
   items.forEach(it=>{
     const name=it.file.name.toLowerCase();
     if(/screenshot|screen shot|截屏|截图/.test(name)||(it.file.type==="image/png"&&it.w&&it.h/it.w>1.85&&it.h/it.w<2.35))it.tags.add("shot");
-    if((it.file.type.startsWith("image/")&&it.file.size>=8*1024*1024)||(it.file.type.startsWith("video/")&&it.file.size>=50*1024*1024))it.tags.add("large");
     if(it.file.type.startsWith("video/"))it.tags.add("video");
+    if((it.file.type.startsWith("image/")&&it.file.size>=8*1048576)||(it.file.type.startsWith("video/")&&it.file.size>=50*1048576))it.tags.add("large");
     if(it.blur!==undefined&&it.blur<60&&!it.tags.has("shot"))it.tags.add("blur");
     if(it.tags.has("shot")||it.tags.has("blur"))it.suggest=true;
   });
 }
 const TAGNAME={dup:"完全重复",similar:"相似/连拍",shot:"截图",large:"大文件",blur:"疑似模糊",video:"视频"};
-function badge(it){const t=[...it.tags];return t.length?t.map(x=>TAGNAME[x]).join(" · "):"正常"}
-function visible(){return items.filter(it=>filter==="all"||(filter==="marked"?it.decision==="del":it.tags.has(filter)))}
+const badge=it=>{const t=[...it.tags];return t.length?t.map(x=>TAGNAME[x]).join(" · "):"正常"};
+function dayGroups(){
+  const m={};items.forEach(it=>{const k=dstr(it.takenAt);(m[k]=m[k]||[]).push(it)});
+  return Object.entries(m).map(([day,list])=>({day,list,size:list.reduce((s,i)=>s+i.file.size,0)}))
+    .sort((a,b)=>b.size-a.size);
+}
+function tripGroups(){
+  const days=[...new Set(items.map(i=>dstr(i.takenAt)))].sort();
+  const trips=[];let cur=[];
+  days.forEach(day=>{if(!cur.length){cur=[day];return}
+    const gap=(new Date(day)-new Date(cur[cur.length-1]))/864e5;
+    if(gap<=2)cur.push(day);else{trips.push(cur);cur=[day]}});
+  if(cur.length)trips.push(cur);
+  return trips.map(ds=>{const list=items.filter(i=>ds.includes(dstr(i.takenAt)));
+    const gps=list.filter(i=>i.gps).length;
+    return{days:ds,list,size:list.reduce((s,i)=>s+i.file.size,0),gps,
+      title:ds.length>1?ds[0]+" 至 "+ds[ds.length-1]:ds[0]}})
+    .filter(t=>t.list.length>=3).sort((a,b)=>b.size-a.size);
+}
+function entryData(){
+  const vids=items.filter(i=>i.tags.has("video"));
+  const shots=items.filter(i=>i.tags.has("shot"));
+  const dups=items.filter(i=>i.tags.has("dup")||i.tags.has("similar"));
+  const favs=items.filter(i=>i.fav||i.decision==="keep");
+  const sum=l=>l.reduce((s,i)=>s+i.file.size,0);
+  return[
+    {key:"trip",cls:"e-trip",title:"每一趟旅行的影像与路线",desc:"按拍摄日期聚合成一趟趟旅程，整段一起整理",size:sum(tripGroups().flatMap(t=>t.list)),count:tripGroups().length+" 趟"},
+    {key:"day",cls:"e-day",title:"每一天的拍摄与足迹",desc:"按当天的总容量从大到小排列，先清最占地方的那天",size:totalSize(),count:dayGroups().length+" 天"},
+    {key:"video",cls:"e-video",title:"大体积视频",desc:"按原片文件大小从大到小，估算四档压缩可省空间",size:sum(vids),count:vids.length+" 个视频"},
+    {key:"shot",cls:"e-shot",title:"截图与票据",desc:"截图单独成组，过期截图批量清，票据先留",size:sum(shots),count:shots.length+" 张"},
+    {key:"dup",cls:"e-dup",title:"连拍与重复",desc:"同一瞬间多张归组，只留最好的一张",size:sum(dups),count:dups.length+" 张"},
+    {key:"share",cls:"e-share",title:"值得发出去的",desc:"你标记保留的好图汇成一池，直接拼图或当配图",size:sum(favs),count:favs.length+" 张"}
+  ];
+}
+</script>
+<script>
+function mediaTag(it){return it.file.type.startsWith("video/")
+  ?`<video src="${it.url}" muted playsinline preload="metadata"></video>`:`<img src="${it.url}" alt="" loading="lazy">`}
+function cellHTML(it){
+  const idx=items.indexOf(it);
+  return `<div class="cell ${it.decision==="del"?"marked":it.decision==="keep"?"kept":""}">
+  <button data-cell="${idx}" style="border:0;background:none;padding:0;width:100%;text-align:left">${mediaTag(it)}
+  <span class="badge">${esc(badge(it))}</span><span class="mark">${it.decision==="del"?"✕":it.decision==="keep"?"✓":""}</span>
+  <span class="meta"><b>${fmt(it.file.size)}</b>${it.w?" · "+it.w+"×"+it.h:""}${it.duration?" · "+Math.round(it.duration)+"秒":""}<br>${esc(it.file.name)}<br>${dstr(it.takenAt)}${it.gps?" · 有定位":""}</span></button>
+  <button class="fav" data-fav="${idx}" title="标记值得发出去">${it.fav?"★":"☆"}</button></div>`;
+}
+function bindCells(root){
+  root.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>{const it=items[+b.dataset.cell];
+    it.decision=it.decision==="del"?"keep":it.decision==="keep"?null:"del";persist();render()});
+  root.querySelectorAll("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();const it=items[+b.dataset.fav];
+    it.fav=!it.fav;if(it.fav&&it.decision==="del")it.decision="keep";persist();render()});
+}
+function gridHTML(list){return list.length?`<div class="grid">${list.map(cellHTML).join("")}</div>`
+  :`<div class="empty">这里还没有文件。先导入一批，或看演示数据。</div>`}
 
 function render(){
-  const total=items.reduce((s,i)=>s+i.file.size,0),marked=items.filter(i=>i.decision==="del"),reclaim=marked.reduce((s,i)=>s+i.file.size,0);
-  $("stCount").textContent=items.length;$("stSize").textContent=fmt(total);$("stMarked").textContent=marked.length;
-  $("reclaim").textContent=fmt(reclaim);
-  $("reclaimSub").textContent=items.length?("这批共 "+fmt(total)+"，标记删除 "+marked.length+" 个，占 "+(total?Math.round(reclaim/total*100):0)+"%"):"还没导入。选 50–200 张效果最好，分批清不累。";
-  $("barNum").textContent=fmt(reclaim);
-  $("barSub").textContent=marked.length?("已标记 "+marked.length+" 个，导出清单后去照片 App 删除"):"标记删除后显示可释放空间";
-  $("barBtn").textContent=items.length?"去滑动清理":"开始导入";
-  $("suggestBtn").disabled=!items.length;$("exportBtn").disabled=!marked.length;$("shareBtn").disabled=!marked.length;$("resetBtn").disabled=!items.length;
-  $("chips").innerHTML=CATS.map(([k,n])=>{const c=k==="all"?items.length:k==="marked"?marked.length:items.filter(i=>i.tags.has(k)).length;
-    return `<button class="chip ${filter===k?"on":""}" data-f="${k}">${n} ${c}</button>`}).join("");
-  document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{filter=ch.dataset.f;render()});
-  const vis=visible();$("empty").style.display=vis.length?"none":"block";
-  $("empty").innerHTML=items.length?"这个分类里没有文件，换个分类看看。":"还没有文件。<br>点上面「从相册选照片/视频」，或先看演示数据摸清玩法。";
-  $("grid").innerHTML=vis.map(it=>{const idx=items.indexOf(it);const media=it.file.type.startsWith("video/")
-    ?`<video src="${it.url}" muted playsinline preload="metadata"></video>`:`<img src="${it.url}" alt="" loading="lazy">`;
-    return `<button class="cell ${it.decision==="del"?"marked":it.decision==="keep"?"kept":""}" data-i="${idx}">
-    ${media}<span class="badge">${esc(badge(it))}</span><span class="mark">${it.decision==="del"?"✕":it.decision==="keep"?"✓":""}</span>
-    <span class="meta"><b>${fmt(it.file.size)}</b>${it.w?" · "+it.w+"×"+it.h:""}${it.duration?" · "+Math.round(it.duration)+"秒":""}<br>${esc(it.file.name)}</span></button>`}).join("");
-  document.querySelectorAll(".cell").forEach(c=>c.onclick=()=>{const it=items[+c.dataset.i];
-    it.decision=it.decision==="del"?"keep":it.decision==="keep"?null:"del";persist();render();renderSwipe()});
-  const byTag={};marked.forEach(it=>{const k=[...it.tags][0]||"other";byTag[k]=(byTag[k]||0)+it.file.size});
-  $("resultText").innerHTML=marked.length?`这批标记删除 <b>${marked.length}</b> 个文件，预计释放 <b>${fmt(reclaim)}</b>。照清单在照片 App 里删完，再清空「最近删除」。`:"标记删除后，这里会汇总能释放多少空间、哪几类占大头。";
-  $("resultList").innerHTML=Object.entries(byTag).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li>${TAGNAME[k]||"其他"}：${fmt(v)}</li>`).join("");
-  $("swipeSec").hidden=!items.length;
+  document.querySelectorAll("#bottomnav button").forEach(b=>b.classList.toggle("on",b.dataset.nav===nav));
+  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.seg===seg));
+  const dot=$("trashDot");dot.hidden=!marked().length;dot.textContent=marked().length;
+  const v=$("view");
+  if(nav==="trash")return renderTrash(v);
+  if(nav==="stats")return renderStats(v);
+  if(nav==="settings")return renderSettings(v);
+  if(sub)return renderSub(v);
+  if(seg==="convert")return renderConvert(v);
+  if(seg==="type")return renderType(v);
+  /* 审阅首页：精选 / 瘦身 / 回顾 共用骨架，入口排序不同 */
+  let entries=entryData();
+  if(seg==="slim")entries=[entries[2],entries[4],entries[3],entries[1],entries[0],entries[5]];
+  if(seg==="revisit")entries=[entries[0],entries[1],entries[5],entries[2],entries[3],entries[4]];
+  v.innerHTML=`
+  <div class="duo">
+    <button class="card c-collage" data-act="collage"><h3>快速拼图</h3><p>把值得发出去的好图拼成一张，带日期和地点</p></button>
+    <button class="card c-random" data-act="random"><h3>随机整理</h3><p>快刷 15 张去留，左滑删除，右滑保留</p></button>
+  </div>
+  <div class="card c-revisit"><h3>瞬间重温</h3><p>一键直达去年今日或随机某一天，边回忆边清理</p>
+    <div class="row"><button data-act="lastyear">去年今日</button><button data-act="randomday">随机一日</button></div></div>
+  <div class="sec"><h2>精选快捷入口</h2><div class="hint">${items.length?("这批共 "+items.length+" 个文件、"+fmt(totalSize())+"，已标记可释放 "+fmt(reclaim())):"导入后每个入口会标出它占多少空间，先清最占地方的"}</div>
+  ${entries.map(e=>`<button class="card entry ${e.cls}" data-entry="${e.key}"><span class="star">★</span>
+    <h3>${e.title}</h3><p>${e.desc} · ${e.count}</p><span class="cap">${fmt(e.size)}</span></button>`).join("")}
+  </div>
+  <div class="note"><b>边界说清：</b>这是照「菲林工坊」界面与流程做的 PWA 复刻版。网页拿不到相册删除权限、做不了硬件 HDR 视频压缩和 RAW/MVIMG 转换；它负责找准、算清、列清单，删除最后一步在「照片」App 完成并清空「最近删除」。所有分析在本机，照片不上传。</div>`;
+  v.querySelectorAll("[data-entry]").forEach(b=>b.onclick=()=>{sub={kind:"entry",key:b.dataset.entry};render();scrollTo(0,0)});
+  v.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act));
 }
-function renderSwipe(){
-  if(!items.length)return;
-  while(swipeIdx<items.length&&items[swipeIdx].decision)swipeIdx++;
-  const card=$("swipeCard");
-  if(swipeIdx>=items.length){$("swipePos").textContent="这批已决定完";
-    card.innerHTML=`<div class="swipe-info"><b>🎉 这批清理决定做完了</b><p>已标记删除 ${items.filter(i=>i.decision==="del").length} 个，预计释放 ${fmt(items.filter(i=>i.decision==="del").reduce((s,i)=>s+i.file.size,0))}。导出清单或生成成果图吧。</p></div>`;return}
-  const it=items[swipeIdx];$("swipePos").textContent=(swipeIdx+1)+" / "+items.length;
-  const media=it.file.type.startsWith("video/")?`<video src="${it.url}" controls playsinline></video>`:`<img src="${it.url}" alt="">`;
-  card.innerHTML=media+`<div class="swipe-info"><b>${esc(it.file.name)}</b>
-    <p>${fmt(it.file.size)}${it.w?" · "+it.w+"×"+it.h:""}${it.duration?" · "+Math.round(it.duration)+" 秒":""} · ${esc(badge(it))}${it.suggest?" · 建议删除":""}</p></div>`;
-  card.style.transform="";
+function act(a){
+  if(a==="collage"){sub={kind:"collage"};render();scrollTo(0,0);return}
+  if(!items.length){$("status").textContent="先导入一批照片，或点演示数据。";return}
+  if(a==="random"){deck=items.filter(i=>!i.decision).sort(()=>Math.random()-.5).slice(0,15);deckIdx=0;history=[];sub={kind:"deck",title:"随机整理 · 快刷 "+deck.length+" 张"};render();scrollTo(0,0)}
+  if(a==="lastyear"){const now=new Date();const target=dstr(new Date(now.getFullYear()-1,now.getMonth(),now.getDate()).getTime());
+    const list=items.filter(i=>dstr(i.takenAt)===target);
+    sub={kind:"list",title:"去年今日 · "+target,list:list.length?list:items.filter(i=>dstr(i.takenAt).slice(5)===target.slice(5))};render();scrollTo(0,0)}
+  if(a==="randomday"){const days=dayGroups();const g=days[Math.floor(Math.random()*days.length)];
+    sub={kind:"list",title:"随机一日 · "+g.day,list:g.list};render();scrollTo(0,0)}
 }
-function decide(d){if(swipeIdx>=items.length)return;history.push(swipeIdx);items[swipeIdx].decision=d;persist();swipeIdx++;render();renderSwipe()}
-$("swipeDel").onclick=()=>decide("del");$("swipeKeep").onclick=()=>decide("keep");
-$("swipeUndo").onclick=()=>{if(!history.length)return;swipeIdx=history.pop();items[swipeIdx].decision=null;persist();render();renderSwipe()};
-let touchX=null;
-$("swipeCard").addEventListener("touchstart",e=>touchX=e.touches[0].clientX,{passive:true});
-$("swipeCard").addEventListener("touchmove",e=>{if(touchX===null)return;const dx=e.touches[0].clientX-touchX;
-  $("swipeCard").style.transform=`translateX(${dx}px) rotate(${dx/40}deg)`},{passive:true});
-$("swipeCard").addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;
-  $("swipeCard").style.transform="";if(dx<-70)decide("del");else if(dx>70)decide("keep")});
-document.addEventListener("keydown",e=>{if(!items.length)return;if(e.key==="ArrowLeft")decide("del");if(e.key==="ArrowRight")decide("keep")});
+function renderSub(v){
+  const back=`<button class="back" id="backBtn">‹ 返回审阅</button>`;
+  if(sub.kind==="deck")return renderDeck(v,back);
+  if(sub.kind==="collage")return renderCollage(v,back);
+  if(sub.kind==="list"){v.innerHTML=back+`<div class="sec"><h2>${esc(sub.title)}</h2>
+    <div class="hint">共 ${sub.list.length} 个、${fmt(sub.list.reduce((s,i)=>s+i.file.size,0))}。点一下切换标记，☆ 是值得发出去。</div>${gridHTML(sub.list)}</div>`;
+    bindCells(v);$("backBtn").onclick=()=>{sub=null;render()};return}
+  if(sub.kind==="entry"){
+    const key=sub.key;let html=back;
+    if(key==="day"){
+      html+=`<div class="sec"><h2>每一天的拍摄与足迹</h2><div class="hint">按当天总容量从大到小。点开某一天整段清理。</div>`+
+      (dayGroups().length?dayGroups().map((g,i)=>`<div class="group"><h3>${g.day} · ${fmt(g.size)}</h3>
+        <p>${g.list.length} 个文件，其中已标记删除 ${g.list.filter(x=>x.decision==="del").length} 个</p>
+        <button class="btn ghost" data-day="${i}">打开这一天</button></div>`).join(""):gridHTML([]))+"</div>";
+      v.innerHTML=html;$("backBtn").onclick=()=>{sub=null;render()};
+      v.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{const g=dayGroups()[+b.dataset.day];
+        sub={kind:"list",title:g.day+" · "+fmt(g.size),list:g.list};render();scrollTo(0,0)});return;
+    }
+    if(key==="trip"){
+      const trips=tripGroups();
+      html+=`<div class="sec"><h2>每一趟旅行的影像与路线</h2><div class="hint">按拍摄日期连续段聚合。带定位的照片会标出来；没有定位信息时不编路线。</div>`+
+      (trips.length?trips.map((t,i)=>`<div class="group"><h3>${esc(t.title)} · ${fmt(t.size)}</h3>
+        <p>${t.list.length} 个文件，${t.gps} 个带定位信息</p>
+        <button class="btn ghost" data-trip="${i}">打开这一趟</button></div>`).join(""):gridHTML([]))+"</div>";
+      v.innerHTML=html;$("backBtn").onclick=()=>{sub=null;render()};
+      v.querySelectorAll("[data-trip]").forEach(b=>b.onclick=()=>{const t=tripGroups()[+b.dataset.trip];
+        sub={kind:"list",title:"旅程 · "+t.title,list:t.list};render();scrollTo(0,0)});return;
+    }
+    if(key==="video"){
+      const vids=items.filter(i=>i.tags.has("video")).sort((a,b)=>b.file.size-a.file.size);
+      const saveEst=vids.reduce((s,i)=>s+compressEstimate(i,20).save,0);
+      html+=`<div class="sec"><h2>大体积视频</h2><div class="hint">按文件大小从大到小。点开看四档压缩估算；PWA 只能估算，不能像原生 App 那样硬件编码保留 HDR。</div>`+
+      (vids.length?`<div class="note">这批视频共 ${fmt(vids.reduce((s,i)=>s+i.file.size,0))}，按 20 Mbps 估算约可省 ${fmt(saveEst)}。</div>`+
+      vids.map(it=>`<button class="listrow" data-vid="${items.indexOf(it)}">${mediaTag(it)}
+        <span class="grow"><b>${esc(it.file.name)}</b><span>${fmt(it.file.size)}${it.duration?" · "+Math.round(it.duration)+"秒":""}${it.w?" · "+it.w+"×"+it.h:""} · ${dstr(it.takenAt)}</span></span>
+        <span>${it.decision==="del"?"已标记删除":"›"}</span></button>`).join(""):gridHTML([]))+"</div>";
+      v.innerHTML=html;$("backBtn").onclick=()=>{sub=null;render()};
+      v.querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>videoSheet(items[+b.dataset.vid]));return;
+    }
+    const lists={shot:items.filter(i=>i.tags.has("shot")),
+      dup:items.filter(i=>i.tags.has("dup")||i.tags.has("similar")),
+      share:items.filter(i=>i.fav||i.decision==="keep")};
+    const titles={shot:"截图与票据",dup:"连拍与重复",share:"值得发出去的"};
+    const hints={shot:"截图批量清之前，先把票据、证件类点成保留或 ☆。",
+      dup:"完全重复的副本已建议删除，相似连拍自己挑一张留。",
+      share:"这里的好图可以直接去快速拼图，或当公众号配图素材。"};
+    html+=`<div class="sec"><h2>${titles[key]}</h2><div class="hint">${hints[key]}</div>
+    ${key!=="share"&&lists[key].length?`<div class="importbar"><button class="btn warn" id="suggestBtn">一键标记建议删除</button></div>`:""}
+    ${key==="share"&&lists[key].length?`<div class="importbar"><button class="btn primary" id="toCollage">用这些拼图</button></div>`:""}
+    ${gridHTML(lists[key])}</div>`;
+    v.innerHTML=html;bindCells(v);$("backBtn").onclick=()=>{sub=null;render()};
+    const sb=$("suggestBtn");if(sb)sb.onclick=()=>{let n=0;lists[key].forEach(it=>{if(it.suggest&&!it.decision){it.decision="del";n++}});
+      persist();$("status").textContent="已标记 "+n+" 个建议删除，待删除里还能反悔。";render()};
+    const tc=$("toCollage");if(tc)tc.onclick=()=>{sub={kind:"collage"};render();scrollTo(0,0)};
+  }
+}
+function compressEstimate(it,mbps){
+  if(!it.duration)return{size:it.file.size,save:0,pct:0};
+  const size=Math.min(it.file.size,mbps*1e6/8*it.duration);
+  return{size,save:Math.max(0,it.file.size-size),pct:it.file.size?Math.round((1-size/it.file.size)*100):0};
+}
+function videoSheet(it){
+  const tiers=[[it.h>=2160?"4K":it.h>=1080?"1080P":"原画质",20],["1080P",10],["720P",5],["480P",3]];
+  $("sheet").innerHTML=`<h3>${esc(it.file.name)}</h3>
+  <p>${fmt(it.file.size)}${it.duration?" · "+Math.round(it.duration)+" 秒":""}${it.w?" · "+it.w+"×"+it.h:""} · ${dstr(it.takenAt)}<br>
+  下面是按码率估算的压缩后体积。真压缩请用原生 App 或电脑，PWA 不冒充硬件编码。</p>
+  ${tiers.map(([name,mbps])=>{const e=compressEstimate(it,mbps);
+    return `<button class="tier" data-tier="${mbps}"><b>${name} · ${mbps} Mbps</b><span>约 ${fmt(e.size)}<br>省 ${fmt(e.save)}（${e.pct}%）</span></button>`}).join("")}
+  <div class="importbar"><button class="btn warn" id="vidDel">${it.decision==="del"?"取消标记删除":"标记删除原片"}</button>
+  <button class="btn ghost" id="sheetClose">关闭</button></div>`;
+  $("modal").classList.add("open");
+  $("sheetClose").onclick=()=>$("modal").classList.remove("open");
+  $("vidDel").onclick=()=>{it.decision=it.decision==="del"?null:"del";persist();$("modal").classList.remove("open");render()};
+  $("sheet").querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>{
+    $("status").textContent="已记录压缩意向："+it.file.name+" 压到 "+b.dataset.tier+" Mbps，预计省 "+fmt(compressEstimate(it,+b.dataset.tier).save)+"。原片可标记删除，压缩请在原生 App 完成。";
+    $("modal").classList.remove("open")});
+}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").classList.remove("open")});
+</script>
+<script>
+function renderDeck(v,back){
+  while(deckIdx<deck.length&&deck[deckIdx].decision)deckIdx++;
+  if(deckIdx>=deck.length){
+    v.innerHTML=back+`<div class="sec"><h2>${esc(sub.title)}</h2><div class="empty">🎉 这一组决定做完了。<br>
+    已标记删除 ${marked().length} 个，预计释放 ${fmt(reclaim())}。去「待删除」导出清单，或再来一组。</div>
+    <div class="importbar" style="margin-top:14px"><button class="btn primary" id="againBtn">再快刷 15 张</button></div></div>`;
+    $("backBtn").onclick=()=>{sub=null;render()};$("againBtn").onclick=()=>act("random");return;
+  }
+  const it=deck[deckIdx];
+  v.innerHTML=back+`<div class="sec"><h2>${esc(sub.title)}</h2><div class="hint">${deckIdx+1} / ${deck.length}，左滑标记删除，右滑保留</div>
+  <div class="deck" id="deckCard">${mediaTag(it)}<div class="info"><b>${esc(it.file.name)}</b>
+  <p>${fmt(it.file.size)}${it.w?" · "+it.w+"×"+it.h:""} · ${dstr(it.takenAt)} · ${esc(badge(it))}${it.suggest?" · 建议删除":""}</p></div></div>
+  <div class="deckbtns"><button class="btn warn" id="deckDel">← 标记删除</button>
+  <button class="btn ghost" id="deckUndo">撤销</button><button class="btn primary" id="deckKeep">保留 →</button></div></div>`;
+  $("backBtn").onclick=()=>{sub=null;render()};
+  const decide=d=>{history.push(deckIdx);it.decision=d;persist();deckIdx++;render()};
+  $("deckDel").onclick=()=>decide("del");$("deckKeep").onclick=()=>decide("keep");
+  $("deckUndo").onclick=()=>{if(!history.length)return;deckIdx=history.pop();deck[deckIdx].decision=null;persist();render()};
+  let tx=null;const card=$("deckCard");
+  card.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+  card.addEventListener("touchmove",e=>{if(tx===null)return;const dx=e.touches[0].clientX-tx;
+    card.style.transform=`translateX(${dx}px) rotate(${dx/40}deg)`},{passive:true});
+  card.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;card.style.transform="";
+    if(dx<-70)decide("del");else if(dx>70)decide("keep")});
+}
+async function renderCollage(v,back){
+  const pool=items.filter(i=>i.file.type.startsWith("image/")&&(i.fav||i.decision==="keep"));
+  const use=(pool.length?pool:items.filter(i=>i.file.type.startsWith("image/"))).slice(0,9);
+  v.innerHTML=back+`<div class="sec"><h2>快速拼图</h2>
+  <div class="hint">${pool.length?"用你标记值得发出去的图":"还没有标记的好图，先用这批前几张演示"}，最多 9 张。</div>
+  ${use.length?`<canvas id="collageCanvas" width="1080" height="1350"></canvas>
+  <div class="importbar" style="margin-top:14px"><button class="btn primary" id="collageShare">分享拼图</button>
+  <button class="btn ghost" id="collageDl">下载拼图</button></div>`:gridHTML([])}</div>`;
+  $("backBtn").onclick=()=>{sub=null;render()};
+  if(!use.length)return;
+  const c=$("collageCanvas"),x=c.getContext("2d");
+  x.fillStyle="#fdf6ec";x.fillRect(0,0,1080,1350);
+  const cols=use.length<=2?1:use.length<=4?2:3,rows=Math.ceil(use.length/cols);
+  const gw=1000/cols,gh=1080/rows;
+  for(let i=0;i<use.length;i++){
+    try{const img=await loadImage(use[i].url);
+      const cx=40+(i%cols)*gw,cy=40+Math.floor(i/cols)*gh;
+      const scale=Math.max((gw-16)/img.naturalWidth,(gh-16)/img.naturalHeight);
+      const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+      x.save();x.beginPath();x.roundRect(cx,cy,gw-16,gh-16,24);x.clip();
+      x.drawImage(img,cx+(gw-16-w)/2,cy+(gh-16-h)/2,w,h);x.restore();
+    }catch(e){}
+  }
+  x.fillStyle="#20242b";x.font="bold 44px sans-serif";
+  x.fillText(dstr(Math.min(...use.map(i=>i.takenAt)))+" · 给回忆留空间",48,1245);
+  x.fillStyle="#7a7f8a";x.font="32px sans-serif";x.fillText("相册工坊 · 快速拼图",48,1300);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  $("collageDl").onclick=()=>downloadBlob(blob,"相册工坊拼图.png");
+  $("collageShare").onclick=async()=>{const f=new File([blob],"相册工坊拼图.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"快速拼图"});return}catch(e){if(e.name==="AbortError")return}}
+    downloadBlob(blob,"相册工坊拼图.png")};
+}
+function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function renderConvert(v){
+  const imgs=items.filter(i=>i.file.type.startsWith("image/"));
+  v.innerHTML=`<div class="sec"><h2>转换与压缩</h2>
+  <div class="hint">把截图和大图压小再存回相册。浏览器不能编码 HEIC，这里导出 JPEG/WebP 并如实标注，不冒充 HEIC。</div>
+  <label>导出格式</label><select id="cvFmt"><option value="image/jpeg">JPEG（兼容最好）</option><option value="image/webp">WebP（体积更小）</option></select>
+  <label>质量 <span id="cvQv">80</span></label><input type="range" id="cvQ" min="40" max="95" value="80">
+  <label>最长边缩放</label><select id="cvScale"><option value="1">原尺寸</option><option value="0.75">75%</option><option value="0.5">50%</option></select>
+  <div class="importbar"><button class="btn primary" id="cvAll" ${imgs.length?"":"disabled"}>批量转换这批图片并打包下载</button></div>
+  <div class="note">转换后的文件下载到「文件」App，你再存回相册；原图是否删除由你决定，可在待删除里标记。</div>
+  ${gridHTML(imgs)}</div>`;
+  bindCells(v);
+  $("cvQ").oninput=e=>$("cvQv").textContent=e.target.value;
+  $("cvAll").onclick=async()=>{
+    const fmtType=$("cvFmt").value,q=+$("cvQ").value/100,scale=+$("cvScale").value;
+    const ext=fmtType==="image/webp"?"webp":"jpg";const files=[];let before=0,after=0;
+    $("status").textContent="本地转换中，照片不上传…";
+    for(const it of imgs){
+      try{const img=await loadImage(it.url);
+        const c=document.createElement("canvas");
+        c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        const blob=await new Promise(r=>c.toBlob(r,fmtType,q));
+        if(blob){files.push({name:it.file.name.replace(/\.[^.]+$/,"")+"-瘦身."+ext,blob});
+          before+=it.file.size;after+=blob.size}
+      }catch(e){}
+    }
+    if(!files.length){$("status").textContent="这批图片没能转换，可能是格式浏览器读不了。";return}
+    downloadBlob(await zipStore(files),"相册工坊-转换结果.zip");
+    $("status").textContent="转换完成 "+files.length+" 张："+fmt(before)+" → "+fmt(after)+"，已打包下载。";
+  };
+}
+/* 最小 ZIP（store 模式）打包，无外部依赖 */
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_TABLE[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function zipStore(files){
+  const enc=new TextEncoder();const chunks=[];const central=[];let offset=0;
+  for(const f of files){
+    const data=new Uint8Array(await f.blob.arrayBuffer());const name=enc.encode(f.name);const crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);
+    head.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(head.buffer),name,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);
+    offset+=30+name.length+data.length;
+  }
+  const cenSize=central.reduce((s,c)=>s+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+function renderType(v){
+  const cats=[["全部",items],["视频",items.filter(i=>i.tags.has("video"))],
+    ["截图",items.filter(i=>i.tags.has("shot"))],["大文件",items.filter(i=>i.tags.has("large"))],
+    ["疑似模糊",items.filter(i=>i.tags.has("blur"))],["重复/相似",items.filter(i=>i.tags.has("dup")||i.tags.has("similar"))]];
+  v.innerHTML=`<div class="sec"><h2>按类型</h2><div class="hint">点开一类整段清理。</div>`+
+  cats.map(([name,list],i)=>`<button class="listrow" data-cat="${i}"><span class="grow"><b>${name}</b>
+    <span>${list.length} 个 · ${fmt(list.reduce((s,x)=>s+x.file.size,0))}</span></span><span>›</span></button>`).join("")+"</div>";
+  v.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{const [name,list]=cats[+b.dataset.cat];
+    sub={kind:"list",title:name,list};render();scrollTo(0,0)});
+}
+function renderTrash(v){
+  const m=marked().sort((a,b)=>b.file.size-a.file.size);
+  v.innerHTML=`<div class="sec"><h2>待删除</h2>
+  <div class="hint">共 ${m.length} 个，预计释放 ${fmt(reclaim())}。确认前随时反悔，点一下取消标记。</div>
+  ${m.length?`<div class="importbar"><button class="btn" id="exportBtn">导出删除清单</button>
+  <button class="btn ghost" id="shareStats">生成成果图</button></div>
+  <div class="note">照清单在「照片」App 里删，删完清空「最近删除」，空间才真正回来。网页不能替你删原图。</div>`:""}
+  ${gridHTML(m)}</div>`;
+  bindCells(v);
+  const eb=$("exportBtn");if(eb)eb.onclick=exportList;
+  const ss=$("shareStats");if(ss)ss.onclick=shareStats;
+}
+function exportList(){
+  const m=marked().sort((a,b)=>b.file.size-a.file.size);
+  if(!m.length){$("status").textContent="还没有标记删除的文件。";return}
+  const lines=["相册工坊 · 删除清单","生成时间："+new Date().toLocaleString("zh-CN"),
+    "共 "+m.length+" 个，预计释放 "+fmt(reclaim()),"",
+    ...m.map((it,i)=>(i+1)+". "+it.file.name+"（"+fmt(it.file.size)+"，"+badge(it)+"，"+dstr(it.takenAt)+"）"),"",
+    "在「照片」App 里按文件名/日期找到并删除，删完清空「最近删除」。"];
+  downloadBlob(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}),"相册工坊-删除清单.txt");
+}
+async function shareStats(){
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#fdf6ec");g.addColorStop(1,"#eef3fb");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle="#7a7f8a";x.font="42px sans-serif";x.fillText("相册工坊 · 清理成果",80,150);
+  x.fillStyle="#20242b";x.font="bold 140px sans-serif";x.fillText(fmt(reclaim()),80,340);
+  x.font="44px sans-serif";x.fillStyle="#7a7f8a";x.fillText("预计释放空间",80,420);
+  const rows=[["标记删除",marked().length+" 个"],["这批共检查",items.length+" 个"],
+    ["这批总大小",fmt(totalSize())],["值得发出去的",items.filter(i=>i.fav).length+" 张"]];
+  rows.forEach(([k,val],i)=>{const y=580+i*150;x.fillStyle="#fff";x.beginPath();x.roundRect(80,y-70,920,110,28);x.fill();
+    x.fillStyle="#7a7f8a";x.font="40px sans-serif";x.fillText(k,120,y);
+    x.fillStyle="#20242b";x.font="bold 46px sans-serif";x.fillText(val,960-x.measureText(val).width,y)});
+  x.fillStyle="#7a7f8a";x.font="36px sans-serif";x.fillText("给回忆留空间。本地分析，照片不上传。",80,1270);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  const f=new File([blob],"相册工坊成果.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"清理成果"});return}catch(e){if(e.name==="AbortError")return}}
+  downloadBlob(blob,"相册工坊成果.png");
+}
+function renderStats(v){
+  const vids=items.filter(i=>i.tags.has("video"));
+  const compSave=vids.reduce((s,i)=>s+compressEstimate(i,20).save,0);
+  v.innerHTML=`<div class="sec"><h2>统计</h2><div class="hint">这批导入的清理成果，数字都来自你导入的文件，不编。</div>
+  <div class="bigstat"><div class="lab">已标记可释放</div><div class="num">${fmt(reclaim())}</div>
+  <div class="lab">视频按 20 Mbps 估算另可省 ${fmt(compSave)}（估算，非已压缩）</div></div>
+  <div class="stats">
+    <div class="stat"><b>${items.length}</b><span>已处理文件</span></div>
+    <div class="stat"><b>${marked().length}</b><span>已标记删除</span></div>
+    <div class="stat"><b>${items.filter(i=>i.fav).length}</b><span>值得发出去</span></div>
+  </div>
+  <div class="group"><h3>图库构成（这批）</h3><p id="compText"></p><canvas id="donut" width="640" height="360" style="width:100%"></canvas></div>
+  <div class="importbar"><button class="btn primary" id="shareStats2" ${marked().length?"":"disabled"}>生成成果图分享</button></div></div>`;
+  const parts=[["视频",vids.reduce((s,i)=>s+i.file.size,0),"#6d3df5"],
+    ["截图",items.filter(i=>i.tags.has("shot")).reduce((s,i)=>s+i.file.size,0),"#f2a007"],
+    ["其他照片",Math.max(0,totalSize()-vids.reduce((s,i)=>s+i.file.size,0)-items.filter(i=>i.tags.has("shot")).reduce((s,i)=>s+i.file.size,0)),"#12805c"]];
+  $("compText").textContent=parts.map(([n,s])=>n+" "+fmt(s)).join(" · ")+" · 总计 "+fmt(totalSize());
+  const c=$("donut"),x=c.getContext("2d");let a=-Math.PI/2;const tot=totalSize()||1;
+  parts.forEach(([,s,color])=>{const sweep=s/tot*Math.PI*2;x.fillStyle=color;x.beginPath();
+    x.moveTo(320,180);x.arc(320,180,150,a,a+sweep);x.closePath();x.fill();a+=sweep});
+  x.fillStyle="#fff";x.beginPath();x.arc(320,180,88,0,7);x.fill();
+  x.fillStyle="#20242b";x.font="bold 34px sans-serif";x.textAlign="center";x.fillText(fmt(totalSize()),320,192);
+  const ss=$("shareStats2");if(ss)ss.onclick=shareStats;
+}
+function renderSettings(v){
+  v.innerHTML=`<div class="sec"><h2>设置与边界</h2>
+  <div class="group"><h3>这个 PWA 能做什么</h3><p>导入后本地分析：按旅程/按天/大视频/截图/连拍重复/值得发出去六个精选入口，快刷去留，拼图，图片压缩转换打包，待删除清单，统计成果图。标记决定记在本机，重新导入同一批自动恢复。</p></div>
+  <div class="group"><h3>做不到的（不装样子）</h3><p>直接删除 iPhone 相册原图、硬件 HDR 视频压缩、HEIC 编码、RAW 增益图转换、MVIMG 转实况、运动轨迹补 GPS。这些需要原生 App 权限，网页没有。</p></div>
+  <div class="group"><h3>隐私</h3><p>照片只在你的手机浏览器里分析，不上传任何服务器。定位信息只用于标注「有定位」，不外传。</p></div>
+  <div class="importbar"><button class="btn ghost" id="resetBtn" ${items.length?"":"disabled"}>清空这批重来</button>
+  <button class="btn ghost" id="clearSaved">清除本机标记记录</button></div></div>`;
+  const rb=$("resetBtn");if(rb)rb.onclick=()=>{items.forEach(it=>URL.revokeObjectURL(it.url));items=[];sub=null;nav="review";render();
+    $("status").textContent="已清空这批，标记记录还留着，重新导入同一批会自动恢复。"};
+  $("clearSaved").onclick=()=>{localStorage.removeItem("photo-slim-v2");
+    items.forEach(it=>{it.decision=null;it.fav=false});render();$("status").textContent="本机标记记录已清除。"};
+}
 </script>
 <script>
 async function addFiles(files){
@@ -270,80 +606,59 @@ async function addFiles(files){
   if(!list.length){$("status").textContent="没选到照片或视频，再试一次。";return}
   $("progress").style.display="block";let done=0;
   for(const f of list){
-    const it={file:f,url:URL.createObjectURL(f),decision:saved[fp(f)]||null,tags:new Set()};
-    try{it.hash=await fileHash(f);
+    const prev=saved[fp(f)]||{};
+    const it={file:f,url:URL.createObjectURL(f),decision:prev.d||null,fav:!!prev.f,tags:new Set(),takenAt:f.lastModified};
+    try{it.hash=await fileHash(f);await readExif(it);
       if(f.type.startsWith("image/"))await analyzeImage(it);else await analyzeVideo(it);
     }catch(e){it.hash="err:"+fp(f)}
     items.push(it);done++;
     $("progressBar").style.width=Math.round(done/list.length*100)+"%";
     $("status").textContent="本地分析中 "+done+" / "+list.length+"，照片不上传…";
   }
-  classify();swipeIdx=0;history=[];render();renderSwipe();
-  const dup=items.filter(i=>i.tags.has("dup")).length,shot=items.filter(i=>i.tags.has("shot")).length;
-  $("status").textContent="分析完成：共 "+items.length+" 个，完全重复 "+dup+" 个，截图 "+shot+" 个。可以滑动清理，或一键标记建议删除。";
+  classify();sub=null;nav="review";render();
+  $("status").textContent="分析完成：共 "+items.length+" 个、"+fmt(totalSize())+"。精选入口已按容量排好，先清最占地方的。";
   setTimeout(()=>$("progress").style.display="none",600);
-  document.getElementById("swipeSec").scrollIntoView({behavior:"smooth"});
 }
 $("pickBtn").onclick=()=>$("fileInput").click();
-$("barBtn").onclick=()=>{if(items.length)document.getElementById("swipeSec").scrollIntoView({behavior:"smooth"});else $("fileInput").click()};
 $("fileInput").onchange=e=>{addFiles(e.target.files);e.target.value=""};
-$("suggestBtn").onclick=()=>{let n=0;items.forEach(it=>{if(it.suggest&&!it.decision){it.decision="del";n++}});
-  persist();render();renderSwipe();$("status").textContent=n?("已一键标记 "+n+" 个建议删除（重复副本、截图、疑似模糊），滑动清理时还能改。"):"没有新的建议删除项，或你已经决定过了。"};
-$("resetBtn").onclick=()=>{items.forEach(it=>URL.revokeObjectURL(it.url));items=[];swipeIdx=0;history=[];filter="all";render();$("status").textContent="已清空这批，之前的标记决定还记着，重新导入同一批会自动恢复。"};
-
-function demoFile(draw,w,h,name,type="image/png"){
+$("exportTop").onclick=exportList;
+document.querySelectorAll("#bottomnav button").forEach(b=>b.onclick=()=>{nav=b.dataset.nav;if(nav!=="review")sub=null;render();scrollTo(0,0)});
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{seg=b.dataset.seg;nav="review";sub=null;render();scrollTo(0,0)});
+document.addEventListener("keydown",e=>{
+  if(!sub||sub.kind!=="deck")return;
+  if(e.key==="ArrowLeft")$("deckDel")?.click();
+  if(e.key==="ArrowRight")$("deckKeep")?.click();
+});
+function demoFile(draw,w,h,name,type,when){
   return new Promise(res=>{const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);
-    c.toBlob(b=>res(new File([b],name,{type,lastModified:Date.now()-Math.random()*864e7})),type,.92)});
+    c.toBlob(b=>res(new File([b],name,{type,lastModified:when})),type,.92)});
 }
 $("demoBtn").onclick=async()=>{
   $("status").textContent="正在生成演示照片…";
-  const scene=(hue,shift=0)=>(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,`hsl(${hue},70%,72%)`);g.addColorStop(1,`hsl(${hue+40},65%,42%)`);
-    x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle="rgba(255,235,160,.95)";x.beginPath();x.arc(w*.72+shift,h*.26,54,0,7);x.fill();
+  const day=864e5,now=Date.now();
+  const scene=(hue,shift=0)=>(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,`hsl(${hue},70%,72%)`);g.addColorStop(1,`hsl(${hue+40},65%,42%)`);
+    x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle="rgba(255,235,160,.95)";
+    x.beginPath();x.arc(w*.72+shift,h*.26,54,0,7);x.fill();
     x.fillStyle="rgba(20,70,60,.85)";x.beginPath();x.moveTo(0,h);x.lineTo(w*.38+shift,h*.52);x.lineTo(w*.66,h);x.fill();
-    x.fillStyle="rgba(14,42,46,.9)";x.beginPath();x.moveTo(w*.3,h);x.lineTo(w*.72+shift,h*.58);x.lineTo(w,h);x.fill()};
-  const shot=(txt)=>(x,w,h)=>{x.fillStyle="#f6f7f8";x.fillRect(0,0,w,h);x.fillStyle="#0e2a2e";x.font="bold 44px sans-serif";x.fillText(txt,48,110);
-    x.fillStyle="#dfe6e3";for(let i=0;i<9;i++)x.fillRect(48,170+i*104,w-96,72)};
-  const blurry=(x,w,h)=>{scene(150)(x,w,h);x.filter="blur(9px)";x.drawImage(x.canvas,0,0)};
+    x.fillStyle="rgba(32,36,43,.9)";x.beginPath();x.moveTo(w*.3,h);x.lineTo(w*.72+shift,h*.58);x.lineTo(w,h);x.fill()};
+  const shot=txt=>(x,w,h)=>{x.fillStyle="#f6f7f8";x.fillRect(0,0,w,h);x.fillStyle="#20242b";
+    x.font="bold 44px sans-serif";x.fillText(txt,48,110);x.fillStyle="#dfe6e3";
+    for(let i=0;i<9;i++)x.fillRect(48,170+i*104,w-96,72)};
   const files=[];
-  const a=await demoFile(scene(205),900,675,"IMG_2041.jpg","image/jpeg");files.push(a);
-  files.push(new File([await a.arrayBuffer()],"IMG_2041-副本.jpg",{type:"image/jpeg",lastModified:a.lastModified+1000}));
-  files.push(await demoFile(scene(205,14),900,675,"IMG_2042.jpg","image/jpeg"));
-  files.push(await demoFile(scene(205,30),900,675,"IMG_2043.jpg","image/jpeg"));
-  files.push(await demoFile(scene(28),900,675,"IMG_3108.jpg","image/jpeg"));
-  files.push(await demoFile(shot("订单详情"),828,1792,"Screenshot-订单.png"));
-  files.push(await demoFile(shot("聊天记录"),828,1792,"Screenshot-聊天.png"));
-  files.push(await demoFile(blurry,900,675,"IMG_4410.jpg","image/jpeg"));
-  files.push(await demoFile(scene(320),1200,900,"IMG_5200.jpg","image/jpeg"));
+  const tripDay=now-40*day;
+  const a=await demoFile(scene(205),900,675,"IMG_2041.jpg","image/jpeg",tripDay);files.push(a);
+  files.push(new File([await a.arrayBuffer()],"IMG_2041-副本.jpg",{type:"image/jpeg",lastModified:tripDay+1000}));
+  files.push(await demoFile(scene(205,14),900,675,"IMG_2042.jpg","image/jpeg",tripDay+36e5));
+  files.push(await demoFile(scene(205,30),900,675,"IMG_2043.jpg","image/jpeg",tripDay+72e5));
+  files.push(await demoFile(scene(150),900,675,"IMG_2100.jpg","image/jpeg",tripDay+day));
+  files.push(await demoFile(scene(28),900,675,"IMG_3108.jpg","image/jpeg",now-365*day));
+  files.push(await demoFile(scene(320),1200,900,"IMG_5200.jpg","image/jpeg",now-2*day));
+  files.push(await demoFile(shot("订单详情"),828,1792,"Screenshot-订单.png","image/png",now-day));
+  files.push(await demoFile(shot("聊天记录"),828,1792,"Screenshot-聊天.png","image/png",now-3*day));
+  files.push(await demoFile((x,w,h)=>{scene(90)(x,w,h);x.filter="blur(9px)";x.drawImage(x.canvas,0,0)},
+    900,675,"IMG_4410.jpg","image/jpeg",now-5*day));
   await addFiles(files);
-};
-
-$("exportBtn").onclick=()=>{
-  const marked=items.filter(i=>i.decision==="del").sort((a,b)=>b.file.size-a.file.size);
-  const lines=["相册瘦身 · 删除清单","生成时间："+new Date().toLocaleString("zh-CN"),
-    "共 "+marked.length+" 个，预计释放 "+fmt(marked.reduce((s,i)=>s+i.file.size,0)),"",
-    ...marked.map((it,i)=>(i+1)+". "+it.file.name+"（"+fmt(it.file.size)+"，"+badge(it)+"）"),"",
-    "在「照片」App 里按文件名/大小找到并删除，删完清空「最近删除」，空间才真正释放。"];
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
-  a.download="相册瘦身-删除清单.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-};
-$("shareBtn").onclick=async()=>{
-  const marked=items.filter(i=>i.decision==="del"),reclaim=marked.reduce((s,i)=>s+i.file.size,0);
-  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
-  x.fillStyle="#0e2a2e";x.fillRect(0,0,1080,1350);
-  x.fillStyle="rgba(242,183,5,.25)";x.beginPath();x.arc(980,90,300,0,7);x.fill();
-  x.fillStyle="#b9d2cc";x.font="42px sans-serif";x.fillText("相册瘦身 · 本次清理成果",80,150);
-  x.fillStyle="#fff";x.font="bold 150px sans-serif";x.fillText(fmt(reclaim),80,360);
-  x.font="44px sans-serif";x.fillStyle="#cfe6df";x.fillText("预计释放空间",80,440);
-  const rows=[["标记删除",marked.length+" 个"],["完全重复",items.filter(i=>i.tags.has("dup")).length+" 个"],
-    ["截图",items.filter(i=>i.tags.has("shot")).length+" 张"],["这批共检查",items.length+" 个文件"]];
-  rows.forEach(([k,v],i)=>{const y=600+i*150;x.fillStyle="rgba(255,255,255,.08)";x.beginPath();x.roundRect(80,y-70,920,110,28);x.fill();
-    x.fillStyle="#b9d2cc";x.font="40px sans-serif";x.fillText(k,120,y);x.fillStyle="#fff";x.font="bold 46px sans-serif";
-    x.fillText(v,960-x.measureText(v).width,y)});
-  x.fillStyle="#8fb3ab";x.font="36px sans-serif";x.fillText("不删回忆，只删冗余。本地分析，照片不上传。",80,1270);
-  const blob=await new Promise(r=>c.toBlob(r,"image/png"));
-  const file=new File([blob],"相册瘦身成果.png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"相册瘦身成果"});return}catch(e){if(e.name==="AbortError")return}}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="相册瘦身成果.png";a.click();
 };
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

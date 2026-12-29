@@ -1,6 +1,6 @@
 {
-  "name": "相册瘦身",
-  "short_name": "相册瘦身",
+  "name": "相册工坊",
+  "short_name": "相册工坊",
   "description": "本地分析重复、相似、截图与大文件，滑动清理手机相册",
   "lang": "zh-CN",
   "start_url": ".",
